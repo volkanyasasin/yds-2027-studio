@@ -1,0 +1,7 @@
+.venv/
+web/node_modules/
+web/dist/
+.DS_Store
+pdfs/**/*.pdf
+scripts/.tr_cache.json
+scripts/.exam_sents_cache.json
