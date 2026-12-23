@@ -495,64 +495,35 @@ export default function App() {
       </header>
 
       <main className="main-container">
-        {/* Hero & Summary Cards */}
-        <section className="hero-card">
-          <div>
-            <div className="hero-eyebrow">
+        {/* Compact Summary Strip */}
+        <section className="compact-summary-bar" aria-label="Genel Özet">
+          <div className="compact-summary-info">
+            <span className="compact-summary-title">
               <FlameIcon size={14} />
-              <span>2020–2026 ÖSYM YDS + Türkiye Geneli Denemeler + Aria Neural Ses (.m4a)</span>
-            </div>
-            <h1 className="hero-title">YDS 2027 Akıllı Kelime, Cümle & Sınav Stüdyosu</h1>
-            <p className="hero-desc">
-              Toplanan <strong>{dataset.stats.total_pdfs} adet PDF</strong> üzerinden çıkarılan{' '}
-              <strong>{dataset.stats.total_words.toLocaleString('tr-TR')} sınıflandırılmış kelime</strong>,{' '}
-              <strong>{sentencesDataset.total_sentences.toLocaleString('tr-TR')} Türkçe çevirili örnek cümle</strong> ve{' '}
-              <strong>{examsDataset.total_questions} cevap anahtarlı gerçek YDS/Deneme sorusu</strong> tek arayüzde.
-            </p>
+              <span>YDS 2027 Stüdyo</span>
+            </span>
+            <span>·</span>
+            <span>ÖSYM (2013–2026), YÖKDİL, YDT &amp; Denemeler · AriaNeural (.m4a)</span>
           </div>
-        </section>
 
-        <section className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-header">
-              <span>İncelenen PDF</span>
-              <DocTextIcon size={16} />
-            </div>
-            <div className="stat-value">{dataset.stats.parsed_pdfs}</div>
-            <div className="stat-meta">
-              Toplam {dataset.stats.total_pdfs} PDF ({dataset.stats.image_only_pdfs} görsel örnek)
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-header">
-              <span>Sınıflandırılan Kelime</span>
-              <BookClosedIcon size={16} />
-            </div>
-            <div className="stat-value">{dataset.stats.total_words.toLocaleString('tr-TR')}</div>
-            <div className="stat-meta">
-              {dataset.stats.pos_counts.verb || 0} fiil · {dataset.stats.pos_counts.adjective || 0} sıfat ·{' '}
-              {dataset.stats.pos_counts.phrasal_verb || 0} phrasal
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-header">
-              <span>Örnek Cümle & Sınav</span>
-              <ChecklistIcon size={16} />
-            </div>
-            <div className="stat-value">{examsDataset.total_questions}</div>
-            <div className="stat-meta">
-              Sınav sorusu · {sentencesDataset.total_sentences.toLocaleString('tr-TR')} cümle
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-header">
-              <span>Senin İlerlemen</span>
-              <CheckmarkCircleIcon size={16} />
-            </div>
-            <div className="stat-value">{learnedCount}</div>
-            <div className="stat-meta">
-              Öğrenildi · {favSet.size} favori (tarayıcıda saklanır)
-            </div>
+          <div className="compact-stats-row">
+            <span className="mini-stat-pill" title={`Toplam ${dataset.stats.total_pdfs} PDF (${dataset.stats.image_only_pdfs} görsel örnek)`}>
+              <DocTextIcon size={13} />
+              <strong>{dataset.stats.parsed_pdfs}/{dataset.stats.total_pdfs}</strong> PDF
+            </span>
+            <span className="mini-stat-pill" title={`${dataset.stats.pos_counts.verb || 0} fiil · ${dataset.stats.pos_counts.adjective || 0} sıfat · ${dataset.stats.pos_counts.phrasal_verb || 0} phrasal`}>
+              <BookClosedIcon size={13} />
+              <strong>{dataset.stats.total_words.toLocaleString('tr-TR')}</strong> kelime
+            </span>
+            <span className="mini-stat-pill">
+              <ChecklistIcon size={13} />
+              <strong>{examsDataset.total_questions.toLocaleString('tr-TR')}</strong> soru ·{' '}
+              <strong>{sentencesDataset.total_sentences.toLocaleString('tr-TR')}</strong> cümle
+            </span>
+            <span className="mini-stat-pill" title="Tarayıcınızda saklanır">
+              <CheckmarkCircleIcon size={13} />
+              <strong>{learnedCount}</strong> öğrenildi · <strong>{favSet.size}</strong> favori
+            </span>
           </div>
         </section>
 
